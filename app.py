@@ -1,9 +1,21 @@
-
 import streamlit as st
-import joblib          # ← changed from pickle
+import joblib
 import numpy as np
+import os
 
-model = joblib.load('rf_model.pkl')       # ← changed
-encoders = joblib.load('encoders.pkl')    # ← changed
+st.write("App started...")  # debug line
 
-# rest of the code stays exactly the same...
+try:
+    model = joblib.load('rf_model.pkl')
+    st.write("Model loaded ✅")
+except Exception as e:
+    st.error(f"Model error: {e}")
+    st.stop()
+
+try:
+    encoders = joblib.load('encoders.pkl')
+    st.write("Encoders loaded ✅")
+    st.write(f"Encoder keys: {list(encoders.keys())}")
+except Exception as e:
+    st.error(f"Encoder error: {e}")
+    st.stop()
